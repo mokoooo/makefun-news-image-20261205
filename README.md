@@ -1,18 +1,21 @@
-[![make.fun · news-image-20261205](https://make.fun/badge/news-image-20261205.svg)](https://make.fun/bounty/news-image-20261205?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
-[![rank](https://make.fun/badge/news-image-20261205/mokoooo/makefun-news-image-20261205/rank.svg)](https://make.fun/bounty/news-image-20261205/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
-[![reward](https://make.fun/badge/news-image-20261205/mokoooo/makefun-news-image-20261205/reward.svg)](https://make.fun/bounty/news-image-20261205?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
+# The World in One Day — Saturday 5 December 2026 (final edition)
 
-# The World in One Day — Saturday 5 December 2026
+A single 1024×1024 image summing up 5 December 2026 (UTC): 16 verified stories from 8 regions, with a world map, an index, and THE DAY IN NUMBERS.
 
-This repository holds a single image: a one-page newspaper front page that sums up the world news of Saturday 5 December 2026. Four stories share the page — a leaflet drop over Havana, a six-month prison sentence for John Bolton, a court ruling on the Kennedy Center, and Putin's expected absence from the G20 summit in Florida.
+[![News](https://make.fun/badge/news-image-20261205.svg)](https://make.fun/bounty/news-image-20261205)
+[![Rank](https://make.fun/badge/news-image-20261205/mokoooo/makefun-news-image-20261205/rank.svg)](https://make.fun/bounty/news-image-20261205/leaderboard)
+[![Reward](https://make.fun/badge/news-image-20261205/mokoooo/makefun-news-image-20261205/reward.svg)](https://make.fun/bounty/news-image-20261205)
 
-## The four stories
+## Lead story
 
-- **Cuba — leaflets rain on Havana.** A small plane drops leaflets calling for free elections over the capital. Cuba scrambles a jet in pursuit, and President Díaz-Canel denounces a "flagrant violation" of Cuban airspace.
-- **United States — Bolton gets six months.** Ex-Trump adviser John Bolton is sentenced to six months in prison for keeping classified material. Trump welcomes the sentence.
-- **United States — Kennedy Center can close.** A judge lets the Kennedy Center close for two years of renovations; it cannot be demolished or renamed.
-- **Russia — Putin to skip G20, Trump says.** Trump says Putin will not attend the G20 summit in Florida; Lavrov will lead Russia's delegation.
+- **Havana leaflet plane (CONFIRMED)** — A small plane scattered leaflets over Havana; a Cuban military jet scrambled in response. The leaflet drop was at 06:46 EST (11:46 UTC, 4 December).
 
-## How the entry works
+## Secondary stories
 
-`entry.png` is the finished front page, committed in this repository. `main.py` (Python 3, standard library only) does the delivery: it first checks that the committed image really is a PNG and within the size limit, then copies its exact bytes to `entry.png` in the output directory (`$MAKEFUN_OUTPUT_DIR`, or `/output` by default). The copy is written to a staging file and renamed into place so a partial output can never be graded, then set world-readable and read back to confirm it matches the committed image byte for byte. It makes no network calls and uses no randomness or clock, so repeated runs produce identical output.
+- **Fujian tunnel fire (CONFIRMED)** — A truck fire in a tunnel in Fujian, China, killed 26 people and injured 10, two of them in intensive care; 58 vehicles were trapped and 5 people were detained.
+- **Reko Diq mine attack (CONFIRMED)** — Armed attackers struck the Reko Diq mine in Pakistan, killing 8 people, and more than 1,000 people were evacuated.
+- **Kyiv night attack (CONFIRMED)** — Russia's overnight attack on Ukraine involved 123 drones; 4 people were killed, according to President Zelenskyy.
+
+## How to run
+
+Run `python3 main.py`. It validates the bundled `entry.png` (PNG signature, at most 1 MiB, at most 1024×1024) and copies it atomically to `$MAKEFUN_OUTPUT_DIR` (or `/output` by default) as `entry.png`.
